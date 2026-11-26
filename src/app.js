@@ -11,6 +11,13 @@ app.use(cors());
 app.use(helmet());
 app.use(express.json());
 
+app.get("/health-check", (req, res) => {
+    res.json({
+        status: "ok",
+        timestamp: new Date().toISOString()
+    });
+});
+
 app.use("/api/v1", router);
 app.use(errorHandler);
 
