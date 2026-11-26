@@ -31,5 +31,8 @@ export const userProfileService = async ({ userId }) => {
         );
     }
 
-    return user;
+    return {
+        message: "Successfully fetched the user profile data",
+        user
+    };
 }
